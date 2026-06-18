@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<title>Helios · PV Performance Report · Sophia Ize-Iyamu</title><style>@page { size: A4; margin: 1.5cm; }
+:root{--text:#1a1a1c;--muted:#6a6a6f;--rule:#c0c0c4;--rule-soft:#e0dfdb;--gold:#9C7E45;--gold-light:#D4B26B;--ink:#0a0a0d;--bg:#fff;--bg-tint:#f9f9f7;--hi:#b23a1f;--warn:#b36a00;--ok:#3d7a4a;}
+*{box-sizing:border-box;} html,body{margin:0;padding:0;}
+@media screen{body{background:#ececec;padding:1.5rem;} .page{background:#fff;max-width:21cm;margin:0 auto 1.5rem;padding:1.5cm;box-shadow:0 2px 8px rgba(0,0,0,.08);}}
+html{font-size:11pt;} body{font-family:"Source Serif 4","Source Serif Pro",Charter,Cambria,Georgia,serif;color:var(--text);line-height:1.27;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{page-break-after:always;} .page:last-of-type{page-break-after:auto;}
+h1,h2,h3{font-family:"Source Serif 4",Charter,Georgia,serif;color:var(--ink);font-weight:600;line-height:1.15;margin:0 0 .35em;}
+h1{font-size:17pt;letter-spacing:-.02em;} h2{font-size:12pt;margin:.5em 0 .25em;padding-top:.3em;border-top:.5pt solid var(--rule-soft);}
+.page>h2:first-of-type{border-top:0;padding-top:0;} h3{font-size:10.5pt;color:var(--gold);margin:.55em 0 .2em;font-style:italic;}
+p{margin:0 0 .3em;} strong{color:var(--ink);font-weight:600;} em{font-style:italic;}
+.eyebrow{font-family:"Inter",Helvetica,Arial,sans-serif;font-size:8.5pt;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0 0 .4em;}
+.subhead{font-style:italic;color:var(--muted);font-size:11pt;margin:.2em 0 .35em;line-height:1.32;}
+.meta-row{display:flex;flex-wrap:wrap;gap:.2cm .8cm;font-family:"Inter",sans-serif;font-size:8.5pt;color:var(--muted);border-top:.5pt solid var(--rule);border-bottom:.5pt solid var(--rule);padding:.15cm 0;margin:.2cm 0 .35cm;}
+.meta-row strong{color:var(--ink);font-weight:600;}
+.callout{background:var(--bg-tint);border-left:2pt solid var(--gold);padding:.22cm .4cm;margin:.25cm 0;font-size:10.5pt;}
+.callout__label{font-family:"Inter",sans-serif;font-size:7.8pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 .18em;}
+.callout p:last-child{margin-bottom:0;}
+.figure{margin:.25cm 0;} .figure svg{display:block;max-width:100%;height:auto;}
+.figure__label{font-family:"Inter",sans-serif;font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.12cm;}
+.figure__caption{font-family:"Inter",sans-serif;font-size:8.5pt;color:var(--muted);font-style:italic;margin-top:.12cm;line-height:1.35;}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:.5cm;align-items:start;margin:.3cm 0;}
+.kpi-mini{border:.5pt solid var(--rule);padding:.22cm .3cm;background:var(--bg-tint);margin-bottom:.22cm;}
+.kpi-mini__label{font-family:"Inter",sans-serif;font-size:7.2pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.04cm;}
+.kpi-mini__value{font-family:"Source Serif 4",serif;font-size:14pt;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1;margin:.05cm 0;}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.18cm;margin:.25cm 0;}
+table.tbl{width:100%;border-collapse:collapse;font-size:9.5pt;margin:.22cm 0;}
+table.tbl th,table.tbl td{border-bottom:.5pt solid var(--rule-soft);padding:.1cm .18cm;text-align:left;vertical-align:top;line-height:1.28;}
+table.tbl th{font-family:"Inter",sans-serif;font-size:7.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg-tint);border-bottom:.5pt solid var(--rule);}
+table.tbl tbody tr:last-child td{border-bottom:.5pt solid var(--rule);} table.tbl tbody tr:nth-child(even) td{background:rgba(0,0,0,.015);}
+.st{font-family:"Inter",sans-serif;font-size:8pt;font-weight:700;letter-spacing:.04em;} .st--ok{color:var(--ok);} .st--warn{color:var(--warn);} .st--hi{color:var(--hi);}
+.risk{display:grid;grid-template-columns:1.0cm 1fr;gap:.25cm;border-top:.5pt solid var(--rule-soft);padding:.13cm 0;}
+.risk:last-of-type{border-bottom:.5pt solid var(--rule-soft);}
+.risk__sev{font-family:"Inter",sans-serif;font-size:8pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.risk__sev--high{color:var(--hi);} .risk__sev--med{color:var(--warn);}
+.risk__name{font-size:9.8pt;font-weight:600;color:var(--ink);margin:0 0 .05cm;line-height:1.3;} .risk__mit{font-size:9pt;margin:0;line-height:1.35;}
+.pgfooter{font-family:"Inter",sans-serif;font-size:7.5pt;color:var(--muted);display:flex;justify-content:space-between;border-top:.5pt solid var(--rule-soft);padding-top:.1cm;margin-top:.25cm;letter-spacing:.04em;}
+.pgfooter__brand{letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink);} @media print{.pgfooter{display:none;}}
+.title-em{color:var(--gold);font-style:italic;}</style></head><body>
+
+<div class="page">
+  <p class="eyebrow">Performance Report · Utility-Scale Solar O&amp;M</p>
+  <h1>Helios: operating a 100 MW solar plant against its <span class="title-em">contract</span>.</h1>
+  <p class="subhead">A 100 MWdc single-axis-tracker plant, modeled and operated the way a performance engineer does it: an expected-energy model, the Performance Ratio and yield metrics owners and lenders track, a loss waterfall that accounts for every megawatt-hour, a capacity test that isolates excusable losses, and a fleet view that flags plants drifting below guarantee.</p>
+  <div class="meta-row">
+    <span><strong>Author</strong> S. Ize-Iyamu</span>
+    <span><strong>Audience</strong> Asset owner &middot; O&amp;M performance team</span>
+    <span><strong>Length</strong> 3 pages</span>
+    <span><strong>Status</strong> Performance report</span>
+    <span><strong>Targets</strong> SOLV Energy &middot; utility-scale solar O&amp;M</span>
+  </div>
+
+  <h2>The Plant</h2>
+  <p><strong>A 100 MWdc plant inverter-loaded to 76.9 MWac (1.30 ILR), single-axis tracking in the US Southwest.</strong> Against a representative resource of 2475 kWh/m&sup2; of plane-of-array irradiance, the P50 model delivers <strong>199 GWh</strong> in year one, a specific yield of <strong>1995 kWh/kWp</strong> and a <strong>80.6%</strong> Performance Ratio. That model is the number the asset is judged against: the energy estimate the financing was sized on, and the baseline every month of production is measured back to.</p>
+  <p>Performance engineering is the discipline of holding the plant to that model. The owner is paid for delivered energy, not sunlight; the gap between the two, temperature, soiling, clipping, inverter losses, and downtime, is the engineer's domain to measure, attribute to a cause, and act on where it is widening.</p>
+  <div class="kpi-row">
+    <div class="kpi-mini"><div class="kpi-mini__label">DC capacity</div><div class="kpi-mini__value">100 MW</div></div>
+    <div class="kpi-mini"><div class="kpi-mini__label">Specific yield</div><div class="kpi-mini__value">1995</div></div>
+    <div class="kpi-mini"><div class="kpi-mini__label">Performance ratio</div><div class="kpi-mini__value">80.6%</div></div>
+    <div class="kpi-mini"><div class="kpi-mini__label">Capacity factor</div><div class="kpi-mini__value">29.6%</div></div>
+    <div class="kpi-mini"><div class="kpi-mini__label">Annual energy</div><div class="kpi-mini__value">199 GWh</div></div>
+  </div>
+
+  <h2>How Performance Is Measured</h2>
+  <p>Four metrics carry the contract. <strong>Performance Ratio</strong> (IEC 61724-1) is delivered energy over what the irradiance and nameplate should have produced, the climate-neutral measure of conversion; this plant runs <strong>80.6%</strong>, the shortfall dominated by desert cell temperature. <strong>Specific yield</strong> (1995 kWh/kWp) normalizes energy to nameplate. <strong>Capacity factor</strong> (29.6% AC) measures against a 24/7 run at AC nameplate. <strong>Availability</strong> is the share of generating hours the plant could produce, the metric most inside the operator's control.</p>
+  <div class="figure">
+    <p class="figure__label">Figure 1 &middot; Monthly delivered energy (GWh, AC)</p>
+    <svg viewBox="0 0 560 110" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="84" x2="560" y2="84" stroke="#c0c0c4" stroke-width="0.8"/><rect x="17.5" y="42.7" width="23.1" height="41.3" fill="#9C7E45"/><text x="29.1" y="38.7" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">14</text><text x="29.1" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Jan</text><rect x="63.7" y="40.5" width="23.1" height="43.5" fill="#9C7E45"/><text x="75.2" y="36.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">15</text><text x="75.2" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Feb</text><rect x="109.9" y="31.1" width="23.1" height="52.9" fill="#9C7E45"/><text x="121.4" y="27.1" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">18</text><text x="121.4" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Mar</text><rect x="156.0" y="27.2" width="23.1" height="56.8" fill="#9C7E45"/><text x="167.6" y="23.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">19</text><text x="167.6" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Apr</text><rect x="202.2" y="24.7" width="23.1" height="59.3" fill="#9C7E45"/><text x="213.7" y="20.7" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">20</text><text x="213.7" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">May</text><rect x="248.4" y="26.9" width="23.1" height="57.1" fill="#9C7E45"/><text x="259.9" y="22.9" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">19</text><text x="259.9" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Jun</text><rect x="294.5" y="31.0" width="23.1" height="53.0" fill="#9C7E45"/><text x="306.1" y="27.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">18</text><text x="306.1" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Jul</text><rect x="340.7" y="32.0" width="23.1" height="52.0" fill="#9C7E45"/><text x="352.2" y="28.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">17</text><text x="352.2" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Aug</text><rect x="386.9" y="32.6" width="23.1" height="51.4" fill="#9C7E45"/><text x="398.4" y="28.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">17</text><text x="398.4" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Sep</text><rect x="433.0" y="36.0" width="23.1" height="48.0" fill="#9C7E45"/><text x="444.6" y="32.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">16</text><text x="444.6" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Oct</text><rect x="479.2" y="43.3" width="23.1" height="40.7" fill="#9C7E45"/><text x="490.8" y="39.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">14</text><text x="490.8" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Nov</text><rect x="525.4" y="46.3" width="23.1" height="37.7" fill="#9C7E45"/><text x="536.9" y="42.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">13</text><text x="536.9" y="97.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6a6a6f">Dec</text></svg>
+    <p class="figure__caption">Production tracks the tracker-boosted irradiance and is pulled down in mid-summer by cell-temperature losses despite peak sun.</p>
+  </div>
+  <div class="callout"><p class="callout__label">The number that matters</p><p>The 80.6% Performance Ratio is the one figure an owner, a lender, and the O&amp;M contractor all watch: it strips out weather and plant size to ask whether the asset is converting the sun it receives as well as it should. Everything downstream, the loss waterfall, the capacity test, and the fleet ranking, exists to defend or explain that single number.</p></div>
+  <div class="pgfooter"><span class="pgfooter__brand">Helios</span><span>PV Performance &middot; The Plant</span></div>
+</div>
+
+<div class="page">
+  <h2>Energy Loss Accounting</h2>
+  <p>The waterfall is the core of the work: from the ideal energy the irradiance and nameplate imply, it steps down through each loss to the energy delivered. From <strong>248 GWh</strong>, cell <strong>temperature</strong> takes 7.1% (the largest, a desert signature), <strong>soiling and DC losses</strong> 9.3%, <strong>clipping</strong> 1.1% at the 1.30 loading ratio, <strong>inverter</strong> 1.2%, and <strong>availability</strong> 0.6%, leaving <strong>199 GWh</strong>. Attribution turns a weak month into a work order: temperature is physics, soiling is a wash decision, availability is a tracker or inverter fix.</p>
+  <div class="figure">
+    <p class="figure__label">Figure 2 &middot; Energy-loss waterfall, ideal to delivered (GWh)</p>
+    <svg viewBox="0 0 560 148" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="116" x2="560" y2="116" stroke="#c0c0c4" stroke-width="0.8"/><rect x="23.4" y="21.7" width="44.3" height="94.3" fill="#9C7E45"/><text x="45.6" y="17.7" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#0a0a0d">248</text><rect x="102.6" y="21.7" width="44.3" height="6.7" fill="#b23a1f"/><text x="124.7" y="39.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#b23a1f">-7.1%</text><rect x="181.7" y="28.4" width="44.3" height="8.8" fill="#b23a1f"/><text x="203.9" y="48.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#b23a1f">-9.3%</text><rect x="260.8" y="37.2" width="44.3" height="1.0" fill="#b23a1f"/><text x="283.0" y="49.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#b23a1f">-1.1%</text><rect x="340.0" y="38.2" width="44.3" height="1.2" fill="#b23a1f"/><text x="362.1" y="50.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#b23a1f">-1.2%</text><rect x="419.1" y="39.4" width="44.3" height="1.0" fill="#b23a1f"/><text x="441.3" y="51.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#b23a1f">-0.6%</text><rect x="498.3" y="40.0" width="44.3" height="76.0" fill="#3d7a4a"/><text x="520.4" y="36.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#0a0a0d">199</text><text x="45.6" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Ideal</text><text x="124.7" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Temp</text><text x="203.9" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Soiling+DC</text><text x="283.0" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Clip</text><text x="362.1" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Inverter</text><text x="441.3" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Avail</text><text x="520.4" y="129.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#6a6a6f">Delivered</text></svg>
+    <p class="figure__caption">Each red step is energy lost to a named mechanism; green is energy delivered. Temperature and soiling/DC together account for the bulk of the 19% gap from ideal.</p>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Stage</th><th>Cumulative energy</th><th>Loss (% of ideal)</th></tr></thead>
+    <tbody><tr><td>Ideal (STC x POA)</td><td>247.5 GWh</td><td>0.0%</td></tr>
+<tr><td>Temperature</td><td>229.8 GWh</td><td>7.1%</td></tr>
+<tr><td>Soiling + DC</td><td>206.8 GWh</td><td>9.3%</td></tr>
+<tr><td>Clipping</td><td>204.1 GWh</td><td>1.1%</td></tr>
+<tr><td>Inverter</td><td>201.1 GWh</td><td>1.2%</td></tr>
+<tr><td>Availability</td><td>199.5 GWh</td><td>0.6%</td></tr></tbody>
+  </table>
+
+  <h2>Acceptance / Capacity Test</h2>
+  <p>At commissioning and each anniversary, the plant is tested against guarantee: measured energy versus model, excusable losses added back. Year-one energy came in <strong>1.8%</strong> below P50, a measured PR of <strong>0.791</strong>. Of that gap, <strong>1.4%</strong> is excusable, grid curtailment (1.1%) and a force-majeure outage (0.3%) the O&amp;M agreement does not charge the operator. Adding it back lifts the adjusted PR to <strong>0.803</strong>, clearing the <strong>0.78</strong> guarantee.</p>
+  <table class="tbl">
+    <thead><tr><th>Capacity test</th><th>Value</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>P50 modeled energy</td><td>199.5 GWh</td><td>baseline</td></tr>
+      <tr><td>Measured energy</td><td>195.9 GWh</td><td>-1.8% vs model</td></tr>
+      <tr><td>Measured PR</td><td>0.791</td><td>below guarantee</td></tr>
+      <tr><td>Excusable losses (curtailment + force majeure)</td><td>1.4%</td><td>added back</td></tr>
+      <tr><td>Adjusted PR vs 0.78 guarantee</td><td>0.803</td><td class="st st--ok">PASS</td></tr>
+      <tr><td>Availability vs 98% guarantee</td><td>98.5%</td><td class="st st--ok">PASS</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><p class="callout__label">Why it passes</p><p>The plant misses its raw PR but clears the guarantee once excusable curtailment and force majeure are isolated. Separating operator-controllable losses from contractually-excused ones is the difference between a liquidated-damages claim and a clean anniversary.</p></div>
+  <div class="pgfooter"><span class="pgfooter__brand">Helios</span><span>Loss Accounting &middot; Capacity Test</span></div>
+</div>
+
+<div class="page">
+  <h2>Fleet Performance &amp; Anomaly Detection</h2>
+  <p>One plant is a report; a fleet is triage. Ranking siblings on PR and availability shows where to send the next truck roll. <strong>Dry Lake</strong> is the outlier, 0.742 PR and 97.6% availability flag it <span class="st st--hi">INVESTIGATE</span>, consistent with a tracker fault or missed wash dragging a block. <strong>Ocotillo</strong> and <strong>Saguaro Flat</strong> sit on <span class="st st--warn">WATCH</span>; the rest, including Mesa Verde at 0.806, hold guarantee.</p>
+  <div class="figure">
+    <p class="figure__label">Figure 3 &middot; Fleet Performance Ratio by site (flagged)</p>
+    <svg viewBox="0 0 560 78" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="6" y1="48" x2="560" y2="48" stroke="#c0c0c4" stroke-width="0.8"/><rect x="33.7" y="18.9" width="55.4" height="29.1" fill="#3d7a4a"/><text x="61.4" y="14.9" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">80.6</text><text x="61.4" y="61.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#6a6a6f">Mesa</text><rect x="144.5" y="18.7" width="55.4" height="29.3" fill="#3d7a4a"/><text x="172.2" y="14.7" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">81.2</text><text x="172.2" y="61.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#6a6a6f">Coral</text><rect x="255.3" y="21.2" width="55.4" height="26.8" fill="#b23a1f"/><text x="283.0" y="17.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">74.2</text><text x="283.0" y="61.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#6a6a6f">Dry</text><rect x="366.1" y="19.8" width="55.4" height="28.2" fill="#b36a00"/><text x="393.8" y="15.8" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">78.1</text><text x="393.8" y="61.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#6a6a6f">Ocotillo</text><rect x="476.9" y="20.3" width="55.4" height="27.7" fill="#b36a00"/><text x="504.6" y="16.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0a0a0d">76.8</text><text x="504.6" y="61.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#6a6a6f">Saguaro</text></svg>
+    <p class="figure__caption">Green holds guarantee, amber is on watch, red is flagged for investigation. Bar height is PR; the flag also weighs availability.</p>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Site</th><th>Size</th><th>PR</th><th>Availability</th><th>Status</th></tr></thead>
+    <tbody><tr><td>Mesa Verde</td><td>100 MW</td><td>0.806</td><td>99.2%</td><td class='st st--ok'>OK</td></tr>
+<tr><td>Coral Wash</td><td>80 MW</td><td>0.812</td><td>99.4%</td><td class='st st--ok'>OK</td></tr>
+<tr><td>Dry Lake</td><td>120 MW</td><td>0.742</td><td>97.6%</td><td class='st st--hi'>INVESTIGATE</td></tr>
+<tr><td>Ocotillo</td><td>60 MW</td><td>0.781</td><td>98.9%</td><td class='st st--warn'>WATCH</td></tr>
+<tr><td>Saguaro Flat</td><td>150 MW</td><td>0.768</td><td>99.0%</td><td class='st st--warn'>WATCH</td></tr></tbody>
+  </table>
+
+  <h2>Key Risks</h2>
+  <div class="risk"><div class="risk__sev risk__sev--high">High</div><div><p class="risk__name">Soiling and tracker faults</p><p class="risk__mit">The largest controllable losses; addressed by a soiling-driven wash schedule and tracker monitoring, with Dry Lake's flag triggering an inspection before the loss compounds.</p></div></div>
+  <div class="risk"><div class="risk__sev risk__sev--med">Med</div><div><p class="risk__name">Degradation drift</p><p class="risk__mit">Modules degrade ~0.5%/yr; annual capacity tests confirm the plant tracks the curve rather than a step-change fault.</p></div></div>
+  <div class="risk"><div class="risk__sev risk__sev--med">Med</div><div><p class="risk__name">Curtailment misattribution</p><p class="risk__mit">Excusable curtailment must be metered at interconnection or it is wrongly charged to availability; the capacity test isolates it to protect the guarantee.</p></div></div>
+
+  <h2>Recommendation</h2>
+  <div class="callout"><p class="callout__label">Action</p><p>Dispatch a Dry Lake inspection (tracker and soiling), hold the wash schedule on the watch-list plants, and report the fleet at a 0.782 average PR with one plant below guarantee. The portfolio clears its contractual energy once excusable losses are isolated; the residual risk is concentrated and actionable.</p></div>
+
+  <h2>Method &amp; Sources</h2>
+  <p>Energy is modeled with the NREL <strong>PVWatts</strong> method (POA irradiance, a cell-temperature derate, a combined DC-loss stack, clipping at the loading ratio, conversion and availability); Performance Ratio and yield follow <strong>IEC 61724-1</strong>, and the capacity test follows the <strong>ASTM E2848</strong> expected-versus-measured framework. The plant and field results are illustrative, calibrated to a representative US-Southwest tracker plant; live plants run off metered SCADA and a site-specific TMY. Model open at github.com/sophia-ize-iyamu/helios-pv-performance.</p>
+  <p><strong>References, fact-checked (Jun 2026):</strong> Dobos, A., <em>PVWatts Version 5 Manual</em>, NREL/TP-6A20-62641 (2014); IEC 61724-1:2021, <em>Photovoltaic system performance, Part 1: Monitoring</em>; ASTM E2848-13, <em>Reporting Photovoltaic Non-Concentrator System Performance</em>; Holmgren, Hansen &amp; Mikofski, <em>pvlib python</em>, Journal of Open Source Software (2018); NREL <em>System Advisor Model (SAM)</em> and <em>National Solar Radiation Database (NSRDB)</em>, 2025; Jordan &amp; Kurtz, <em>Photovoltaic Degradation Rates</em>, NREL/Progress in Photovoltaics (2013).</p>
+  <div class="pgfooter"><span class="pgfooter__brand">Helios</span><span>Fleet &middot; Risks &middot; Method</span></div>
+</div>
+
+</body></html>
